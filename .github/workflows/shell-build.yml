@@ -161,6 +161,13 @@ jobs:
               binary=z.read(next(n for n in z.namelist() if n.endswith(".app/DmIOS")))
               assert b"UIHingeInteraction" in binary and b"reservedRegionsOfKind:" in binary, "Duo code was compiled out"
           PY
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ACNH-Mobile-IPA
+          path: ${{ runner.temp }}/shell-output/*.ipa
+          if-no-files-found: error
+          retention-days: 7
       - name: Publish verified LAN host from main
         if: github.ref_type == 'tag' || inputs.publish
         env:
